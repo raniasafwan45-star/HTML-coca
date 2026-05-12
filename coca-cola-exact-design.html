@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Coca-Cola Distribution Pro</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #1A0000 0%, #4A0000 50%, #1A0000 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ============================================= */
+        /* MAIN PAGE - الصفحة الرئيسية */
+        /* ============================================= */
+        .main-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .dark-mode-toggle {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: #999;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #FFD700;
+        }
+
+        .logo-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 80px;
+            backdrop-filter: blur(10px);
+        }
+
+        .coca-logo {
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            font-style: italic;
+            margin: 0;
+        }
+
+        .wave-line {
+            width: 100%;
+            height: 3px;
+            background: white;
+            margin: 15px 0;
+            border-radius: 2px;
+        }
+
+        .stars {
+            font-size: 20px;
+            margin: 15px 0;
+            letter-spacing: 10px;
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+
+        .main-title {
+            text-align: center;
+            color: #E4002B;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-button {
+            background: linear-gradient(135deg, #E4002B 0%, #A30020 100%);
+            border: none;
+            border-radius: 20px;
+            padding: 22px 30px;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(228, 0, 43, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .main-button:active {
+            transform: scale(0.98);
+        }
+
+        .main-button.outline {
+            background: transparent;
+            border: 3px solid #E4002B;
+        }
+
+        .footer-info {
+            margin-top: 40px;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00FF00;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* ============================================= */
+        /* REGISTRATION PAGE - صفحة التسجيل */
+        /* ============================================= */
+        .registration-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1A0000 0%, #4A0000 50%, #1A0000 100%);
+        }
+
+        .registration-page.active {
+            display: block;
+        }
+
+        .header-bar {
+            background: #E4002B;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-button {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .moon-toggle {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .content-area {
+            padding: 20px;
+        }
+
+        .code-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #E4002B;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .badge {
+            background: #E4002B;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .badge.optional {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .code-input-container {
+            background: rgba(0, 0, 0, 0.4);
+            border: 3px solid #E4002B;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .code-input-container.valid {
+            border-color: #00FF00;
+            background: rgba(0, 255, 0, 0.05);
+        }
+
+        .code-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 12px;
+            text-align: center;
+            width: 100%;
+            outline: none;
+        }
+
+        .code-input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 8px;
+        }
+
+        .hint-text {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .label-row .emoji {
+            font-size: 18px;
+        }
+
+        .optional-label {
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .counter-text {
+            text-align: left;
+            margin-top: 8px;
+            color: #E4002B;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .upload-area {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #E4002B;
+        }
+
+        .upload-area .icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: white;
+            font-size: 15px;
+            margin: 5px 0;
+        }
+
+        .upload-area .small-text {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .location-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .location-card p {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .location-button {
+            background: #E4002B;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: #E4002B;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            cursor: not-allowed;
+        }
+
+        .submit-button.active {
+            opacity: 1;
+            background: linear-gradient(135deg, #00FF00 0%, #00AA00 100%);
+            box-shadow: 0 8px 20px rgba(0, 255, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .submit-button.active:active {
+            transform: scale(0.98);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ============================================= */
+        /* ROUTE PLANNING PAGE - صفحة تخطيط المسار */
+        /* ============================================= */
+        .route-planning-page {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #1A0000 0%, #4A0000 50%, #1A0000 100%);
+        }
+
+        .route-planning-page.active {
+            display: block;
+        }
+
+        .selected-customers-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .selected-customer-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .selected-customer-item.found {
+            border-color: #00FF00;
+            background: rgba(0, 255, 0, 0.05);
+        }
+
+        .selected-customer-item.not-found {
+            border-color: #E4002B;
+            background: rgba(228, 0, 43, 0.05);
+        }
+
+        .customer-item-info {
+            flex: 1;
+        }
+
+        .customer-item-code {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .customer-item-name {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .remove-btn {
+            background: #E4002B;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .start-route-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #00FF00 0%, #00AA00 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(0, 255, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .start-route-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #666;
+            box-shadow: none;
+        }
+
+        .start-route-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .empty-list-message {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 40px 20px;
+            font-size: 15px;
+        }
+
+        .customers-counter {
+            text-align: center;
+            color: #00FF00;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================= -->
+    <!-- MAIN PAGE - الصفحة الرئيسية -->
+    <!-- ============================================= -->
+    <div id="mainPage" class="main-page">
+        <div class="dark-mode-toggle">
+            <span>وضع داكن</span>
+            <div class="toggle-switch" onclick="toggleDarkMode(this)"></div>
+            <span>🌙</span>
+        </div>
+
+        <div class="logo-card">
+            <h1 class="coca-logo">Coca-Cola</h1>
+            <div class="wave-line"></div>
+            <div class="stars">✦ ✦ ✦</div>
+            <p class="subtitle">DISTRIBUTOR PRO</p>
+        </div>
+
+        <div class="main-title">القائمة الرئيسية</div>
+
+        <div class="button-container">
+            <button class="main-button" onclick="showRegistrationPage()">
+                <span style="font-size: 28px;">🧑‍🤝‍🧑</span>
+                <span>تسجيل الزبائن</span>
+            </button>
+
+            <button class="main-button outline" onclick="showRoutePlanningPage()">
+                <span style="font-size: 28px;">🚚</span>
+                <span>بدء عملية التوزيع</span>
+            </button>
+        </div>
+
+        <div class="footer-info">
+            <span>✅ Spark مجاني — Firestore</span>
+            <span class="status-dot"></span>
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- REGISTRATION PAGE - صفحة التسجيل -->
+    <!-- ============================================= -->
+    <div id="registrationPage" class="registration-page">
+        <div class="header-bar">
+            <button class="back-button" onclick="showMainPage()">←</button>
+            <h2 class="header-title">تسجيل زبون جديد</h2>
+            <div class="moon-toggle">🌙</div>
+        </div>
+
+        <div class="content-area">
+            <!-- الكود الأساسي -->
+            <div class="code-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🔑</span>
+                        <span>الكود الأساسي</span>
+                    </div>
+                    <span class="badge">إجباري</span>
+                </div>
+
+                <div id="codeContainer" class="code-input-container">
+                    <input 
+                        type="text" 
+                        id="codeInput"
+                        class="code-input"
+                        placeholder="_ _ _ _ _ _ _"
+                        maxlength="7"
+                        oninput="validateCode(this)"
+                    >
+                </div>
+                <div class="hint-text">أدخل كوداً فريداً</div>
+            </div>
+
+            <!-- الكود الفريد -->
+            <div class="code-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🔑</span>
+                        <span>الكود الفريد</span>
+                    </div>
+                    <span class="badge optional">اختياري</span>
+                </div>
+
+                <div class="code-input-container" style="border-color: rgba(255,255,255,0.3);">
+                    <input 
+                        type="text" 
+                        class="code-input"
+                        placeholder="مثال: 10047122"
+                    >
+                </div>
+            </div>
+
+            <!-- بيانات إضافية -->
+            <div class="code-card">
+                <div class="card-title" style="margin-bottom: 20px;">
+                    <span>📋</span>
+                    <span>بيانات إضافية</span>
+                </div>
+
+                <!-- الاسم -->
+                <div class="form-group">
+                    <div class="label-row">
+                        <span class="emoji">🧑</span>
+                        <span>الاسم</span>
+                        <span class="optional-label">اختياري</span>
+                    </div>
+                    <input type="text" class="form-input" placeholder="اسم الزبون أو المحل">
+                </div>
+
+                <!-- الهاتف -->
+                <div class="form-group">
+                    <div class="label-row">
+                        <span class="emoji">📱</span>
+                        <span>الهاتف</span>
+                        <span class="optional-label">اختياري</span>
+                    </div>
+                    <input 
+                        type="tel" 
+                        class="form-input" 
+                        placeholder="0XXXXXXXXX"
+                        oninput="updateCounter(this)"
+                    >
+                    <div id="phoneCounter" class="counter-text">+213</div>
+                </div>
+
+                <!-- صورة الدكان -->
+                <div class="form-group">
+                    <div class="label-row">
+                        <span class="emoji">📸</span>
+                        <span>صورة الدكان</span>
+                        <span class="optional-label">اختياري</span>
+                    </div>
+                    <div class="upload-area" onclick="alert('اختر صورة')">
+                        <div class="icon">📸</div>
+                        <p>التقاط أو رفع صورة</p>
+                        <p class="small-text">⚡ Firestore (max 1MB)</p>
+                    </div>
+                </div>
+
+                <!-- الموقع -->
+                <div class="form-group">
+                    <div class="label-row">
+                        <span class="emoji">📍</span>
+                        <span>الموقع</span>
+                    </div>
+                    <div class="location-card">
+                        <p id="locationStatus">سيتم تحديد الموقع تلقائياً</p>
+                        <button class="location-button" onclick="getCurrentLocation()">
+                            <span>📍</span>
+                            <span id="locationBtnText">تحديد الموقع الآن</span>
+                        </button>
+                        <div id="locationInfo" style="margin-top: 15px; color: #00FF00; font-size: 13px; display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر التسجيل -->
+            <button id="submitBtn" class="submit-button" onclick="submitForm()">
+                <span>📦</span>
+                <span>تسجيل الزبون</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- ROUTE PLANNING PAGE - صفحة تخطيط المسار -->
+    <!-- ============================================= -->
+    <div id="routePlanningPage" class="route-planning-page">
+        <div class="header-bar">
+            <button class="back-button" onclick="showMainPage()">←</button>
+            <h2 class="header-title">تخطيط مسار التوزيع</h2>
+            <div class="moon-toggle">🗺️</div>
+        </div>
+
+        <div class="content-area">
+            <!-- إدخال الكود -->
+            <div class="code-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <span>🔍</span>
+                        <span>إدخال كود الزبون</span>
+                    </div>
+                </div>
+
+                <div id="searchCodeContainer" class="code-input-container">
+                    <input 
+                        type="text" 
+                        id="searchCodeInput"
+                        class="code-input"
+                        placeholder="_ _ _ _ _ _ _"
+                        maxlength="7"
+                        oninput="searchCustomerByCode(this)"
+                    >
+                </div>
+                <div class="hint-text">اكتب الكود - سيُضاف تلقائياً عند 7 أرقام</div>
+            </div>
+
+            <!-- عداد الزبائن -->
+            <div id="customersCounter" class="customers-counter">
+                0 زبون محدد
+            </div>
+
+            <!-- قائمة الزبائن المحددين -->
+            <div class="code-card">
+                <div class="card-title" style="margin-bottom: 15px;">
+                    <span>📋</span>
+                    <span>الزبائن المحددون للمسار</span>
+                </div>
+
+                <div id="selectedCustomersList" class="selected-customers-list">
+                    <div class="empty-list-message">
+                        لم يتم تحديد أي زبون بعد<br>
+                        <small>اكتب الكود أعلاه لإضافة زبائن</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر بدء المسار -->
+            <button 
+                id="startRouteBtn" 
+                class="start-route-btn" 
+                onclick="startDistributionRoute()"
+                disabled
+            >
+                <span>🚚</span>
+                <span>بدء مسار التوزيع</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // متغيرات الموقع
+        let currentLocation = null;
+        
+        // قاعدة بيانات وهمية للزبائن (للتجربة)
+        let customersDatabase = [
+            { code: '1004712', name: 'محل الزهراء', phone: '+213770123456', location: {lat: 36.753768, lng: 3.058756} },
+            { code: '1004713', name: 'سوبر ماركت النور', phone: '+213770123457', location: {lat: 36.754123, lng: 3.059234} },
+            { code: '1004714', name: 'مخزن السعادة', phone: '+213770123458', location: {lat: 36.755678, lng: 3.060123} },
+            { code: '1004715', name: 'محل الأمل', phone: '+213770123459', location: {lat: 36.756234, lng: 3.061456} },
+            { code: '1004716', name: 'بقالة الخير', phone: '+213770123460', location: {lat: 36.752345, lng: 3.057890} }
+        ];
+        
+        // قائمة الزبائن المحددين للمسار
+        let selectedCustomers = [];
+
+        // التنقل بين الصفحات
+        function showMainPage() {
+            document.getElementById('mainPage').classList.remove('hidden');
+            document.getElementById('registrationPage').classList.remove('active');
+            resetForm();
+        }
+
+        function showRegistrationPage() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('registrationPage').classList.add('active');
+        }
+
+        // التحقق من الكود
+        function validateCode(input) {
+            // السماح بالأرقام فقط
+            input.value = input.value.replace(/[^0-9]/g, '');
+            
+            const container = document.getElementById('codeContainer');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (input.value.length === 7) {
+                // صحيح - 7 أرقام
+                container.classList.add('valid');
+                submitBtn.classList.add('active');
+                submitBtn.style.cursor = 'pointer';
+                
+                // صوت النجاح
+                playSuccessSound();
+                
+                // اهتزاز
+                if (navigator.vibrate) {
+                    navigator.vibrate(200);
+                }
+            } else {
+                // غير صحيح
+                container.classList.remove('valid');
+                submitBtn.classList.remove('active');
+                submitBtn.style.cursor = 'not-allowed';
+            }
+        }
+
+        // صوت النجاح
+        function playSuccessSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 880; // نغمة عالية
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.2);
+        }
+
+        // عداد الهاتف
+        function updateCounter(input) {
+            const counter = document.getElementById('phoneCounter');
+            const length = input.value.length;
+            counter.textContent = length > 0 ? `+213 - ${length}` : '+213';
+        }
+
+        // إرسال النموذج
+        function submitForm() {
+            const codeInput = document.getElementById('codeInput');
+            
+            // التحقق من الكود
+            if (codeInput.value.length !== 7) {
+                alert('⚠️ الرجاء إدخال 7 أرقام في الكود الأساسي');
+                return;
+            }
+
+            // التحقق من الموقع
+            if (!currentLocation) {
+                alert('⚠️ يرجى تحديد الموقع أولاً!\n\nاضغط على زر "تحديد الموقع الآن"');
+                return;
+            }
+
+            // إظهار معلومات التسجيل
+            const message = `✅ تم التسجيل بنجاح!
+
+📋 البيانات:
+🔑 الكود: ${codeInput.value}
+📍 الموقع: 
+   - خط العرض: ${currentLocation.latitude.toFixed(6)}
+   - خط الطول: ${currentLocation.longitude.toFixed(6)}
+   - الدقة: ${Math.round(currentLocation.accuracy)} متر
+⏰ الوقت: ${new Date().toLocaleString('ar-DZ')}`;
+
+            alert(message);
+            console.log('بيانات الزبون:', {
+                code: codeInput.value,
+                location: currentLocation,
+                timestamp: new Date().toISOString()
+            });
+            
+            showMainPage();
+        }
+
+        // إعادة تعيين النموذج
+        function resetForm() {
+            document.getElementById('codeInput').value = '';
+            document.getElementById('codeContainer').classList.remove('valid');
+            document.getElementById('submitBtn').classList.remove('active');
+            
+            // إعادة تعيين الموقع
+            currentLocation = null;
+            document.getElementById('locationStatus').textContent = 'سيتم تحديد الموقع تلقائياً';
+            document.getElementById('locationStatus').style.color = 'white';
+            document.getElementById('locationBtnText').textContent = 'تحديد الموقع الآن';
+            document.getElementById('locationInfo').style.display = 'none';
+        }
+
+        // تبديل الوضع الداكن
+        function toggleDarkMode(element) {
+            element.classList.toggle('active');
+        }
+
+        // تحديد الموقع الجغرافي
+        function getCurrentLocation() {
+            const statusText = document.getElementById('locationStatus');
+            const btnText = document.getElementById('locationBtnText');
+            const locationInfo = document.getElementById('locationInfo');
+
+            // التحقق من دعم المتصفح
+            if (!navigator.geolocation) {
+                statusText.textContent = '❌ متصفحك لا يدعم تحديد الموقع';
+                statusText.style.color = '#E4002B';
+                return;
+            }
+
+            // تغيير النص
+            statusText.textContent = '🔄 جاري تحديد موقعك...';
+            statusText.style.color = '#FFD700';
+            btnText.textContent = 'يرجى الانتظار...';
+
+            // طلب الموقع
+            navigator.geolocation.getCurrentPosition(
+                // نجح
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    const accuracy = position.coords.accuracy;
+
+                    currentLocation = {
+                        latitude: lat,
+                        longitude: lng,
+                        accuracy: accuracy,
+                        timestamp: new Date().toISOString()
+                    };
+
+                    // تحديث الواجهة
+                    statusText.textContent = '✅ تم تحديد موقعك بنجاح!';
+                    statusText.style.color = '#00FF00';
+                    btnText.textContent = 'تم التحديد ✓';
+
+                    // عرض المعلومات
+                    locationInfo.style.display = 'block';
+                    locationInfo.innerHTML = `
+                        📍 الإحداثيات:<br>
+                        خط العرض: ${lat.toFixed(6)}<br>
+                        خط الطول: ${lng.toFixed(6)}<br>
+                        الدقة: ${Math.round(accuracy)} متر
+                    `;
+
+                    // اهتزاز للتأكيد
+                    if (navigator.vibrate) {
+                        navigator.vibrate(200);
+                    }
+
+                    console.log('الموقع:', currentLocation);
+                },
+                // فشل
+                (error) => {
+                    let errorMessage = '';
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = '❌ تم رفض الإذن. يرجى السماح بالوصول للموقع';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = '❌ الموقع غير متاح';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = '⏱️ انتهت المهلة. حاول مرة أخرى';
+                            break;
+                        default:
+                            errorMessage = '❌ خطأ غير معروف';
+                    }
+
+                    statusText.textContent = errorMessage;
+                    statusText.style.color = '#E4002B';
+                    btnText.textContent = 'حاول مرة أخرى';
+                    
+                    console.error('خطأ في تحديد الموقع:', error);
+                },
+                // الخيارات
+                {
+                    enableHighAccuracy: true,  // دقة عالية
+                    timeout: 10000,            // 10 ثوانٍ
+                    maximumAge: 0              // لا كاش
+                }
+            );
+        }
+
+        // تحديد الموقع تلقائياً عند فتح صفحة التسجيل
+        function showRegistrationPage() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('registrationPage').classList.add('active');
+            document.getElementById('routePlanningPage').classList.remove('active');
+            
+            // تحديد الموقع تلقائياً بعد ثانية
+            setTimeout(() => {
+                getCurrentLocation();
+            }, 1000);
+        }
+
+        // فتح صفحة تخطيط المسار
+        function showRoutePlanningPage() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('registrationPage').classList.remove('active');
+            document.getElementById('routePlanningPage').classList.add('active');
+            resetRoutePlanning();
+        }
+
+        // العودة للصفحة الرئيسية
+        function showMainPage() {
+            document.getElementById('mainPage').classList.remove('hidden');
+            document.getElementById('registrationPage').classList.remove('active');
+            document.getElementById('routePlanningPage').classList.remove('active');
+            resetForm();
+            resetRoutePlanning();
+        }
+
+        // ============================================= 
+        // Route Planning Functions - وظائف تخطيط المسار
+        // =============================================
+
+        // البحث عن زبون بالكود وإضافته تلقائياً
+        function searchCustomerByCode(input) {
+            // السماح بالأرقام فقط
+            input.value = input.value.replace(/[^0-9]/g, '');
+            
+            const container = document.getElementById('searchCodeContainer');
+            const code = input.value;
+            
+            // التحقق من 7 أرقام
+            if (code.length === 7) {
+                container.classList.add('valid');
+                
+                // البحث في القاعدة
+                const customer = customersDatabase.find(c => c.code === code);
+                
+                if (customer) {
+                    // وجدنا الزبون!
+                    addCustomerToRoute(customer);
+                    
+                    // صوت نجاح
+                    playSuccessSound();
+                    
+                    // اهتزاز
+                    if (navigator.vibrate) {
+                        navigator.vibrate(200);
+                    }
+                    
+                    // مسح الحقل
+                    setTimeout(() => {
+                        input.value = '';
+                        container.classList.remove('valid');
+                    }, 500);
+                } else {
+                    // لم نجد الزبون
+                    showCustomerNotFound(code);
+                    
+                    setTimeout(() => {
+                        input.value = '';
+                        container.classList.remove('valid');
+                    }, 1500);
+                }
+            } else {
+                container.classList.remove('valid');
+            }
+        }
+
+        // إضافة زبون للمسار
+        function addCustomerToRoute(customer) {
+            // تحقق إذا كان موجود بالفعل
+            if (selectedCustomers.find(c => c.code === customer.code)) {
+                alert('⚠️ هذا الزبون موجود بالفعل في المسار!');
+                return;
+            }
+            
+            // إضافة للقائمة
+            selectedCustomers.push(customer);
+            
+            // تحديث الواجهة
+            updateSelectedCustomersList();
+        }
+
+        // تحديث قائمة الزبائن المحددين
+        function updateSelectedCustomersList() {
+            const listContainer = document.getElementById('selectedCustomersList');
+            const counter = document.getElementById('customersCounter');
+            const startBtn = document.getElementById('startRouteBtn');
+            
+            // تحديث العداد
+            counter.textContent = `${selectedCustomers.length} زبون محدد`;
+            
+            // تفعيل/تعطيل زر البدء
+            if (selectedCustomers.length > 0) {
+                startBtn.disabled = false;
+            } else {
+                startBtn.disabled = true;
+            }
+            
+            // تحديث القائمة
+            if (selectedCustomers.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="empty-list-message">
+                        لم يتم تحديد أي زبون بعد<br>
+                        <small>اكتب الكود أعلاه لإضافة زبائن</small>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            selectedCustomers.forEach((customer, index) => {
+                html += `
+                    <div class="selected-customer-item found">
+                        <div class="customer-item-info">
+                            <div class="customer-item-code">🔑 ${customer.code}</div>
+                            <div class="customer-item-name">📍 ${customer.name}</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeCustomerFromRoute(${index})" title="إزالة">
+                            ✕
+                        </button>
+                    </div>
+                `;
+            });
+            
+            listContainer.innerHTML = html;
+        }
+
+        // إزالة زبون من المسار
+        function removeCustomerFromRoute(index) {
+            selectedCustomers.splice(index, 1);
+            updateSelectedCustomersList();
+        }
+
+        // عرض رسالة زبون غير موجود
+        function showCustomerNotFound(code) {
+            const listContainer = document.getElementById('selectedCustomersList');
+            
+            const notFoundHTML = `
+                <div class="selected-customer-item not-found" style="animation: shake 0.5s;">
+                    <div class="customer-item-info">
+                        <div class="customer-item-code">🔑 ${code}</div>
+                        <div class="customer-item-name">❌ غير موجود في القاعدة</div>
+                    </div>
+                </div>
+            `;
+            
+            // إضافة في الأعلى مؤقتاً
+            if (selectedCustomers.length === 0) {
+                listContainer.innerHTML = notFoundHTML;
+            } else {
+                listContainer.insertAdjacentHTML('afterbegin', notFoundHTML);
+            }
+            
+            // إزالة بعد ثانية
+            setTimeout(() => {
+                updateSelectedCustomersList();
+            }, 1500);
+        }
+
+        // بدء مسار التوزيع
+        function startDistributionRoute() {
+            if (selectedCustomers.length === 0) {
+                alert('⚠️ يرجى تحديد زبون واحد على الأقل');
+                return;
+            }
+            
+            // حفظ القائمة المحددة
+            localStorage.setItem('selectedRoute', JSON.stringify(selectedCustomers));
+            
+            // رسالة نجاح
+            alert(`✅ تم تحديد المسار بنجاح!\n\n📋 عدد الزبائن: ${selectedCustomers.length}\n\n🗺️ سيتم عرض المسار على الخريطة`);
+            
+            // هنا ستذهب لصفحة الخريطة والتوزيع
+            // TODO: ربط بصفحة التوزيع الفعلية
+            console.log('الزبائن المحددون:', selectedCustomers);
+        }
+
+        // إعادة تعيين تخطيط المسار
+        function resetRoutePlanning() {
+            selectedCustomers = [];
+            document.getElementById('searchCodeInput').value = '';
+            document.getElementById('searchCodeContainer').classList.remove('valid');
+            updateSelectedCustomersList();
+        }
+    </script>
+
+</body>
+</html>
